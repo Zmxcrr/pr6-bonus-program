@@ -18,7 +18,7 @@
 | Требование | Состояние |
 | --- | --- |
 | TDD red → green | Несколько реальных циклов, отдельные коммиты; маршрут в README |
-| Четыре уровня | unit, api, contract, system в `src/test/kotlin/bonus/` |
+| Четыре уровня | unit, api, contract, system в `src/test/kotlin/io/github/zmxcrr/bonus/` |
 | Воспроизводимый запуск | Gradle Wrapper, JDK 21, Dockerfile, два Compose-проекта |
 | Не менее двух содержательных PR | Две локальные ветки с границами изменений; настоящие GitHub PR создаются после разрешения загрузки |
 | Итог в main | Локальная интеграция после всех проверок; состояние GitHub указано отдельно |
@@ -28,3 +28,7 @@
 | Ссылка в документе Google Drive | Задание требует ручной сдачи; документ для сдачи не указан |
 
 Не выдавать локальные merge-коммиты за GitHub PR и локальные проверки за успешный GitHub Actions run.
+
+Стек обновлён по запросу пользователя: Spring Boot/MVC, Kotlin, Spring JDBC,
+TransactionTemplate, PostgreSQL и Flyway. Все исходные проверки сохранены;
+добавлены три интеграционных сценария SQL-миграций. Namespace: io.github.zmxcrr.bonus.
