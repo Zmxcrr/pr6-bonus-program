@@ -27,7 +27,7 @@ class HttpApiTest {
                 else -> Order(it, user, 100000, 0, "CREATED")
             }
         })
-        BonusHttpServer(service, 0).use { server ->
+        SpringHttpTestServer(service, 0).use { server ->
             val url = "http://127.0.0.1:${server.port}"
             val earnBody = """{"operationId":"${id()}","userId":"$user","orderId":"$purchase"}"""
             val credit = request("$url/operations/accruals", "POST", earnBody)
@@ -47,7 +47,7 @@ class HttpApiTest {
 
     @Test fun `HTTP validates routes methods json fields and integer points`() {
         val service = BonusService(Database.testEnvironment().also { it.migrate() }, OrderClient { error("must not be called") })
-        BonusHttpServer(service, 0).use { server ->
+        SpringHttpTestServer(service, 0).use { server ->
             val url = "http://127.0.0.1:${server.port}"
             assertEquals(404, request("$url/unknown").statusCode())
             assertEquals(405, request("$url/operations/spends").statusCode())
@@ -67,7 +67,7 @@ class HttpApiTest {
         HttpFixture().use { orders ->
             val user = id(); val order = id(); val operation = id()
             orders.status = 500
-            BonusHttpServer(BonusService(Database.testEnvironment().also { it.migrate() }, HttpOrderClient(orders.url)), 0).use { server ->
+            SpringHttpTestServer(BonusService(Database.testEnvironment().also { it.migrate() }, HttpOrderClient(orders.url)), 0).use { server ->
                 val url = "http://127.0.0.1:${server.port}"
                 val body = """{"operationId":"$operation","userId":"$user","orderId":"$order"}"""
                 assertEquals(502, request("$url/operations/accruals", "POST", body).statusCode())
