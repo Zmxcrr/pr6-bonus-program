@@ -18,6 +18,8 @@ services:
     command: ["/app/bin/pr6-bonus-program", "stub"]
     environment:
       PORT: "8081"
+    ports:
+      - "127.0.0.1:8081:8081"
   app:
     build: .
     environment:

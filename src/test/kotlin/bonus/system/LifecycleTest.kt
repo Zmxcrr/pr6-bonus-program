@@ -30,8 +30,9 @@ class LifecycleTest {
         val stubPort = freePort(); val appPort = freePort()
         val stubUrl = "http://127.0.0.1:$stubPort"
         val appUrl = "http://127.0.0.1:$appPort"
-        val stubLog = Files.createTempFile("bonus-order-stub-", ".log")
-        val appLog = Files.createTempFile("bonus-app-", ".log")
+        val logDirectory = Files.createDirectories(Path.of("build", "process-logs"))
+        val stubLog = Files.createTempFile(logDirectory, "bonus-order-stub-", ".log")
+        val appLog = Files.createTempFile(logDirectory, "bonus-app-", ".log")
         var stub: Process? = null; var app: Process? = null
         try {
             stub = start(stubPort, stubUrl, true, stubLog)
@@ -61,7 +62,7 @@ class LifecycleTest {
             assertEquals(-40L, parseObject(request("$appUrl/users/$user/balance").body())["balance"].asLong)
         } finally {
             stop(app); stop(stub)
-            Files.deleteIfExists(stubLog); Files.deleteIfExists(appLog)
+            // Keep process logs in ignored build/ for diagnosing failures on every OS.
         }
     }
 
