@@ -1,0 +1,28 @@
+name: pr6-bonus-test
+services:
+  test-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bonus_test
+      POSTGRES_USER: bonus
+      POSTGRES_PASSWORD: bonus_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bonus -d bonus_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DB_URL: jdbc:postgresql://test-db:5432/bonus_test
+      TEST_DB_USER: bonus
+      TEST_DB_PASSWORD: bonus_test
+    depends_on:
+      test-db:
+        condition: service_healthy

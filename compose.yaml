@@ -1,0 +1,37 @@
+name: pr6-bonus
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bonus
+      POSTGRES_USER: bonus
+      POSTGRES_PASSWORD: bonus_local
+    volumes:
+      - bonus-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bonus -d bonus"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  order-stub:
+    build: .
+    command: ["/app/bin/pr6-bonus-program", "stub"]
+    environment:
+      PORT: "8081"
+  app:
+    build: .
+    environment:
+      PORT: "8080"
+      DB_URL: jdbc:postgresql://db:5432/bonus
+      DB_USER: bonus
+      DB_PASSWORD: bonus_local
+      ORDER_SERVICE_URL: http://order-stub:8081
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      order-stub:
+        condition: service_started
+volumes:
+  bonus-data:
