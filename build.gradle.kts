@@ -15,6 +15,9 @@ kotlin { jvmToolchain(21) }
 application { mainClass.set("bonus.MainKt") }
 
 tasks.test { useJUnit() }
+tasks.withType<Test>().configureEach {
+    systemProperty("app.classpath", sourceSets.main.get().runtimeClasspath.asPath)
+}
 for (level in listOf("unit", "api", "contract", "system")) {
     tasks.register<Test>("${level}Test") {
         description = "Run $level tests"
