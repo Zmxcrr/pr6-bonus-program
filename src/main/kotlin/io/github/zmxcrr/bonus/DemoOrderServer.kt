@@ -1,4 +1,4 @@
-package bonus
+package io.github.zmxcrr.bonus
 
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer

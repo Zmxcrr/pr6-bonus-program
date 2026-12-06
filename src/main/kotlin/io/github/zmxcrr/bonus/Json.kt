@@ -1,4 +1,4 @@
-package bonus
+package io.github.zmxcrr.bonus
 
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonElement

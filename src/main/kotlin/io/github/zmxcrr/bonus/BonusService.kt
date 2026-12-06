@@ -1,4 +1,4 @@
-package bonus
+package io.github.zmxcrr.bonus
 
 import java.sql.Connection
 import java.sql.ResultSet

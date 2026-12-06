@@ -1,4 +1,4 @@
-package bonus
+package io.github.zmxcrr.bonus
 
 data class Order(val orderId: String, val userId: String, val totalCents: Long,
                  val bonusCents: Long, val status: String)

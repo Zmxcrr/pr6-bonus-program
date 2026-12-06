@@ -1,6 +1,6 @@
-package bonus.api
+package io.github.zmxcrr.bonus.api
 
-import bonus.Database
+import io.github.zmxcrr.bonus.Database
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.UUID

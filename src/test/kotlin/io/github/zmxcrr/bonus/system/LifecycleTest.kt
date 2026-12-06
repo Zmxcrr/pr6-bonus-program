@@ -1,6 +1,6 @@
-package bonus.system
+package io.github.zmxcrr.bonus.system
 
-import bonus.parseObject
+import io.github.zmxcrr.bonus.parseObject
 import org.junit.Assert.*
 import org.junit.Test
 import java.net.ServerSocket
@@ -68,7 +68,7 @@ class LifecycleTest {
 
     private fun start(port: Int, ordersUrl: String, stub: Boolean, log: Path): Process {
         val java = Path.of(System.getProperty("java.home"), "bin", if (System.getProperty("os.name").startsWith("Windows")) "java.exe" else "java").toString()
-        val command = mutableListOf(java, "-cp", System.getProperty("app.classpath"), "bonus.MainKt")
+        val command = mutableListOf(java, "-cp", System.getProperty("app.classpath"), "io.github.zmxcrr.bonus.MainKt")
         if (stub) command += "stub"
         return ProcessBuilder(command).apply {
             redirectErrorStream(true); redirectOutput(ProcessBuilder.Redirect.appendTo(log.toFile()))

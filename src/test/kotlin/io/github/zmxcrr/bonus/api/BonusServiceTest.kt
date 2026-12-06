@@ -1,6 +1,6 @@
-package bonus.api
+package io.github.zmxcrr.bonus.api
 
-import bonus.*
+import io.github.zmxcrr.bonus.*
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test

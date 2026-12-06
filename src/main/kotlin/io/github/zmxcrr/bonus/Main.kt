@@ -1,4 +1,4 @@
-package bonus
+package io.github.zmxcrr.bonus
 
 import java.util.concurrent.CountDownLatch
 

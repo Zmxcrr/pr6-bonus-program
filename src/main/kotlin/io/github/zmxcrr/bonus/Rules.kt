@@ -1,4 +1,4 @@
-package bonus
+package io.github.zmxcrr.bonus
 
 class DomainError(val code: String, message: String, val status: Int = 422) : RuntimeException(message)
 

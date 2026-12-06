@@ -1,6 +1,6 @@
-package bonus.contract
+package io.github.zmxcrr.bonus.contract
 
-import bonus.*
+import io.github.zmxcrr.bonus.*
 import org.junit.Assert.*
 import org.junit.Test
 import java.time.Duration
