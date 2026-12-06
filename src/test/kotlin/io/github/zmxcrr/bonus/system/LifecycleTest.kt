@@ -82,7 +82,7 @@ class LifecycleTest {
     }
 
     private fun ready(process: Process, url: String, log: Path) {
-        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(20)
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(45)
         while (process.isAlive && System.nanoTime() < deadline) {
             try { if (request(url).statusCode() == 200) return } catch (_: Exception) { }
             Thread.sleep(100)

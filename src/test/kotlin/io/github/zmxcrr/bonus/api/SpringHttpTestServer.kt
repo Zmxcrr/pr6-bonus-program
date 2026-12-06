@@ -15,7 +15,7 @@ class SpringHttpTestServer(service: BonusService, port: Int) : AutoCloseable {
         .properties(mapOf("server.port" to port, "server.address" to "127.0.0.1",
             "spring.main.banner-mode" to "off", "logging.level.root" to "WARN"))
         .initializers({ context -> context.beanFactory.registerSingleton("bonusService", service) })
-        .run()
+        .run("--server.port=$port", "--server.address=127.0.0.1", "--spring.main.banner-mode=off", "--logging.level.root=WARN")
     val port get() = (context as WebServerApplicationContext).webServer.port
     override fun close() = context.close()
 }

@@ -15,7 +15,7 @@ services:
       retries: 30
   order-stub:
     build: .
-    command: ["/app/bin/pr6-bonus-program", "stub"]
+    command: ["java", "-jar", "/app/app.jar", "stub"]
     environment:
       PORT: "8081"
     ports:
@@ -33,6 +33,7 @@ services:
       DB_USER: bonus
       DB_PASSWORD: bonus_local
       ORDER_SERVICE_URL: http://order-stub:8081
+      FLYWAY_BASELINE_ON_MIGRATE: ${FLYWAY_BASELINE_ON_MIGRATE:-false}
     ports:
       - "127.0.0.1:8080:8080"
     healthcheck:

@@ -8,6 +8,8 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource
 import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.transaction.support.TransactionTemplate
 import javax.sql.DataSource
+import java.sql.SQLException
+import org.springframework.jdbc.UncategorizedSQLException
 
 class Database(val dataSource: DataSource,
                private val transactionManager: PlatformTransactionManager = DataSourceTransactionManager(dataSource)) {
@@ -22,7 +24,9 @@ class Database(val dataSource: DataSource,
     fun <T : Any> transaction(block: (Connection) -> T): T =
         requireNotNull(TransactionTemplate(transactionManager).execute {
             val connection = DataSourceUtils.getConnection(dataSource)
-            try { block(connection) } finally { DataSourceUtils.releaseConnection(connection, dataSource) }
+            try { block(connection) }
+            catch (error: SQLException) { throw UncategorizedSQLException("bonus transaction", null, error) }
+            finally { DataSourceUtils.releaseConnection(connection, dataSource) }
         })
 
     companion object {
