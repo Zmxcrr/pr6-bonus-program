@@ -13,6 +13,9 @@ dependencies {
 
 kotlin { jvmToolchain(21) }
 application { mainClass.set("bonus.MainKt") }
+tasks.register("resolveTestDependencies") {
+    doLast { configurations.testRuntimeClasspath.get().files }
+}
 
 tasks.test { useJUnit() }
 tasks.withType<Test>().configureEach {

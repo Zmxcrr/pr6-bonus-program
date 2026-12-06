@@ -1,10 +1,13 @@
 FROM gradle:8.13-jdk21 AS build
 WORKDIR /workspace
 COPY --chown=gradle:gradle . .
-RUN gradle installDist --no-daemon --console=plain
+RUN --mount=type=cache,target=/opt/gradle-cache \
+    gradle -g /opt/gradle-cache installDist testClasses resolveTestDependencies --no-daemon --console=plain \
+    && cp -a /opt/gradle-cache /opt/test-gradle-cache
 
 FROM build AS test
-CMD ["gradle", "test", "--no-daemon", "--console=plain", "--rerun-tasks"]
+ENV GRADLE_USER_HOME=/opt/test-gradle-cache
+CMD ["gradle", "test", "--offline", "--no-daemon", "--console=plain", "--rerun-tasks"]
 
 FROM eclipse-temurin:21-jre-alpine AS runtime
 WORKDIR /app

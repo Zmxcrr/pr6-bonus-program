@@ -20,6 +20,11 @@ services:
       PORT: "8081"
     ports:
       - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
   app:
     build: .
     environment:
@@ -30,10 +35,15 @@ services:
       ORDER_SERVICE_URL: http://order-stub:8081
     ports:
       - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
     depends_on:
       db:
         condition: service_healthy
       order-stub:
-        condition: service_started
+        condition: service_healthy
 volumes:
   bonus-data:
