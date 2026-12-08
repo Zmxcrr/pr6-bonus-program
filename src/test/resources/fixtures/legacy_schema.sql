@@ -1,4 +1,4 @@
--- Schema from the original JDBC implementation, commit 3d168d0, before Flyway.
+-- Schema from the original JDBC implementation, tag submission-v1, before Flyway.
 CREATE TABLE bonus_accounts (user_id VARCHAR(128) PRIMARY KEY, balance BIGINT NOT NULL DEFAULT 0);
 CREATE TABLE bonus_operations (
     operation_id VARCHAR(128) PRIMARY KEY,
