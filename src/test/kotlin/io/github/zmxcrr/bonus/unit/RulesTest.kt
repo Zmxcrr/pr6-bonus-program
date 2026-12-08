@@ -1,7 +1,7 @@
-package bonus.unit
+package io.github.zmxcrr.bonus.unit
 
-import bonus.DomainError
-import bonus.Rules
+import io.github.zmxcrr.bonus.DomainError
+import io.github.zmxcrr.bonus.Rules
 import org.junit.Assert.*
 import org.junit.Test
 
