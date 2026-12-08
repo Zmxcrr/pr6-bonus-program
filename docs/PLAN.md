@@ -1,12 +1,14 @@
 # Практическая работа 6, вариант 4
 
 Источники: «ПР6 Задание.pdf» (8 страниц), «ПР6 Задания (варианты).pdf» (вариант 4, с. 4–5).
-Стек по запросу пользователя: Kotlin, PostgreSQL, Docker Compose.
+Стек по запросу пользователя: Spring Boot, Kotlin, PostgreSQL, Flyway, Docker Compose.
 
 ## Этапы для pull request
 
 1. Расчёт бонусов, баланс, начисление, списание и идемпотентность в PostgreSQL.
-2. Возвраты, HTTP API, контракт Order Service, сквозные сценарии и CI.
+2. Возвраты, HTTP API, контракт Order Service, сквозные сценарии и CI;
+   в этот же второй этап входят Spring Boot MVC, Flyway V1/V2,
+   Spring TransactionTemplate, namespace io.github.zmxcrr.bonus и проверки миграций.
 
 Каждая новая группа проверок запускается до реализации. Red и green сохраняются
 отдельными коммитами; рефакторинг выполняется при необходимости.
