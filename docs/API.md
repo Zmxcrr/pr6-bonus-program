@@ -46,7 +46,8 @@
 ## Order Service
 
 Запрос: `GET /orders/{orderId}`, заголовок `Accept: application/json`.
-Ответ 200: структура в [order-service.schema.json](order-service.schema.json).
+Ответ 200 содержит строки `orderId`, `userId`, `totalAmount`, `bonusPaid` и `status`.
+Допустимые статусы: `CREATED`, `PAID`, `REFUNDED`, `CANCELLED`.
 Поля суммы — десятичные строки с двумя знаками, до 9 999 999 999.99 включительно;
 `bonusPaid <= totalAmount`. orderId должен совпадать с запрошенным.
 Новые поля ответа допустимы. Неизвестный статус, отсутствующие поля, null,
